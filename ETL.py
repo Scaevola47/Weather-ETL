@@ -13,6 +13,7 @@ logger = logging.getLogger(__name__)
 CITIES = ['Slupsk', 'Warsaw', 'Gdansk', 'Szczecin']
 
 def start():
+    failed = []
     for city in CITIES:
         try:
             logger.info('Starting pipline')
@@ -26,10 +27,12 @@ def start():
 
             logger.info('ETL pipline done')
 
-        except:
-            logger.exception('Pipline failed')
-            print('Pipline Failed')
+        except Exception:
+            logger.exception(f'Pipline failed for {city}')
+            failed.append(city)
             raise
+    if failed:
+        raise RuntimeError(f'Failed cities: {failed}')
 
 if __name__ == '__main__':
     start()
