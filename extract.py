@@ -27,6 +27,9 @@ def extract_weather(city = BASE_CITY):
                 hour["date"] = day["datetime"]
                 rows.append(hour)
 
+        if not rows:
+            raise ValueError(f'No hourly data for {city}')
+        
         return pd.DataFrame(rows)
     except:
         logger.exception(f'Error while extracting for {city}')
