@@ -14,13 +14,6 @@ def sample_day():
         }]
     }
 
-@pytest.mark.parametrize('payload', [
-    {},
-    {'days': []},
-    {'days': [{'datetime': '2026-06-15'}]},
-    {'days': [{'datetime': '2026-06-15', 'hours': []}]},
-])
-
 def test_transform_builds_expected_row():
     raw = pd.DataFrame(sample_day()['hours'])
     raw['date'] = '2026-06-15'
@@ -51,6 +44,12 @@ def test_extract_hour_data(monkeypatch):
     assert len(result) == 1
     assert result.loc[0, 'date'] == '2026-06-15'
 
+@pytest.mark.parametrize('payload', [
+    {},
+    {'days': []},
+    {'days': [{'datetime': '2026-06-15'}]},
+    {'days': [{'datetime': '2026-06-15', 'hours': []}]},
+])
 def test_no_hour_data(monkeypatch, payload):
     class FakeResponse:
             def raise_for_status(self):
